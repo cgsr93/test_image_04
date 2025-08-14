@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>움직이는 이미지</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: black;
+  }
+  #parallax {
+    width: 110%;
+    height: 110%;
+    object-fit: cover;
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    transform: translate(0, 0);
+    transition: transform 0.05s linear;
+  }
+</style>
+</head>
+<body>
+  <img id="parallax" src="dassda.jpg" alt="Parallax">
+
+  <script>
+    const img = document.getElementById("parallax");
+
+    // 모바일 - 기울기 센서 반응
+    window.addEventListener("deviceorientation", (event) => {
+      const gamma = event.gamma || 0; // 좌우 기울기
+      const beta = event.beta || 0;   // 앞뒤 기울기
+
+      const maxShift = 20; // px 최대 이동량
+      const xShift = (gamma / 45) * maxShift;
+      const yShift = ((beta - 45) / 45) * maxShift;
+
+      img.style.transform = `translate(${xShift}px, ${yShift}px)`;
+    }, true);
+
+    // PC - 마우스 이동 반응
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      img.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
